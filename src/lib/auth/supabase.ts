@@ -21,8 +21,10 @@ function publicConfig() {
 }
 
 export async function userClient() {
-  const { url, key } = publicConfig();
+  // Cookies first: during a build this marks the page as per-request and stops there, so
+  // prerendering never needs the Supabase settings (CI builds without them).
   const cookieStore = await cookies();
+  const { url, key } = publicConfig();
 
   return createServerClient(url, key, {
     cookies: {
