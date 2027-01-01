@@ -730,7 +730,10 @@
     "files": "Files",
     "chooseFiles": "Choose files",
     "uploading": "Uploading…",
-    "fileHint": "PDF, DOCX, JPG, PNG, MP3 · up to 10 MB each, 5 files"
+    "fileHint": "PDF, DOCX, JPG, PNG, MP3 · up to 10 MB each, 5 files",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "It may have moved, or you don't have access to it.",
+    "home": "Go to the home page"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
