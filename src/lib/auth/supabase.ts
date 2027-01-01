@@ -1,6 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
+import type { Database } from "@/lib/database.types";
 
 // The two Supabase clients the server uses once people can log in.
 //
@@ -21,12 +23,13 @@ function publicConfig() {
 }
 
 export async function userClient() {
-  // Cookies first: during a build this marks the page as per-request and stops there, so
+  // Everything behind the login is per request. Saying so first stops a build right here, so
   // prerendering never needs the Supabase settings (CI builds without them).
+  await connection();
   const cookieStore = await cookies();
   const { url, key } = publicConfig();
 
-  return createServerClient(url, key, {
+  return createServerClient<Database>(url, key, {
     cookies: {
       getAll: () => cookieStore.getAll(),
       setAll(cookiesToSet) {
@@ -46,5 +49,7 @@ export function adminClient() {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!key) throw new Error("Supabase is not configured: set SUPABASE_SERVICE_ROLE_KEY");
 
-  return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+  return createClient<Database>(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
 }
+
+export type Db = Awaited<ReturnType<typeof userClient>>;

@@ -253,7 +253,239 @@
     "newLeads": "New leads",
     "testsToReview": "Tests to review",
     "students": "Students",
-    "classes": "Active classes"
+    "classes": "Active classes",
+    "nav": {
+      "overview": "Dashboard",
+      "leads": "Leads",
+      "students": "Students",
+      "classes": "Classes",
+      "calendar": "Calendar",
+      "grading": "Grading queue",
+      "tests": "Level test",
+      "packages": "Packages",
+      "settings": "Settings"
+    },
+    "toGrade": "To grade",
+    "endingPackages": "Packages running out",
+    "todayLessons": "Today's lessons",
+    "noLessonsToday": "No lessons today.",
+    "unmarked": "Attendance to mark",
+    "statsTitle": "The studio in numbers",
+    "creditsOutstanding": "Paid lessons not yet taught",
+    "conversion": "Test takers who became students",
+    "leadsPerWeek": "New leads per week",
+    "weekOf": "Week of {date}",
+    "leads": {
+      "title": "Leads",
+      "empty": "No leads here.",
+      "status": {
+        "new": "New",
+        "contacted": "Contacted",
+        "converted": "Converted",
+        "archived": "Archived"
+      },
+      "source": {
+        "contact_form": "Contact form",
+        "level_test": "Level test"
+      },
+      "messages": "{count} from this person",
+      "message": "Message",
+      "package": "Interested in",
+      "markContacted": "Mark contacted",
+      "archive": "Archive",
+      "reopen": "Move back to new",
+      "others": "Everything from this email",
+      "tests": "Level test results",
+      "convertTitle": "Convert to student",
+      "convertLead": "They get an email with a link to choose a password.",
+      "sendInvite": "Send invite",
+      "openStudent": "Open student"
+    },
+    "studentsPage": {
+      "title": "Students",
+      "new": "+ Add a student",
+      "empty": "No students yet.",
+      "lessonsLeft": "Lessons left",
+      "inactive": "Deactivated",
+      "profile": "Profile",
+      "notes": "Private notes (only you see these)",
+      "active": "Account is active",
+      "access": "Login",
+      "neverLoggedIn": "Has not logged in yet.",
+      "hasLoggedIn": "Has logged in.",
+      "resend": "Send a new login link",
+      "packages": "Packages",
+      "noPackages": "No packages yet.",
+      "grantTitle": "+ Add package",
+      "package": "Package",
+      "starts": "Start date",
+      "note": "Note (only you see it), for example how it was paid",
+      "grant": "Grant",
+      "used": "{used} of {total} used",
+      "until": "Valid until {date}",
+      "cancelPackage": "Cancel package",
+      "cancelPackageConfirm": "Cancel this package? The remaining lessons can no longer be used.",
+      "attendance": "Attendance",
+      "noAttendance": "No lessons marked yet.",
+      "unpaid": "Unpaid",
+      "homework": "Homework",
+      "noHomework": "No homework yet.",
+      "progress": "Progress"
+    },
+    "classesPage": {
+      "title": "Classes",
+      "new": "+ New class",
+      "create": "Create class",
+      "empty": "No classes yet.",
+      "archivedOnly": "Archived",
+      "activeOnly": "Active",
+      "name": "Class name",
+      "description": "Description (students see it)",
+      "meeting": "Meeting link (Zoom, Meet…)",
+      "members": "{count} students",
+      "tabs": {
+        "details": "Details",
+        "lessons": "Lessons",
+        "homework": "Homework"
+      },
+      "membersTitle": "Students in this class",
+      "noMembers": "No students in this class yet.",
+      "addStudent": "Add a student",
+      "removeConfirm": "Take this student out of the class? Their history stays.",
+      "archive": "Archive class",
+      "unarchive": "Bring back",
+      "schedule": "+ Schedule lessons",
+      "first": "First lesson, date and time",
+      "duration": "Length in minutes",
+      "weeks": "Repeat for how many weeks?",
+      "weeksHint": "1 = a single lesson",
+      "days": "On these days (when repeating)",
+      "scheduleButton": "Schedule",
+      "timezoneNote": "Times are in your timezone: {timezone}",
+      "upcoming": "Coming up",
+      "past": "Past lessons",
+      "noLessons": "No lessons."
+    },
+    "lesson": {
+      "title": "Lesson",
+      "reschedule": "Time",
+      "cancel": "Cancel lesson",
+      "cancelConfirm": "Cancel this lesson? The students get an email and no lesson is used.",
+      "attendance": "Attendance",
+      "attendanceNote": "Present and absent use one lesson from the student's package. Excused does not.",
+      "topic": "Topic (students see it)",
+      "notes": "Your notes (private)",
+      "homework": "Homework from this lesson",
+      "save": "Save attendance",
+      "early": "You can mark attendance once the lesson has started."
+    },
+    "calendar": {
+      "title": "Calendar",
+      "previous": "Previous week",
+      "next": "Next week",
+      "today": "This week",
+      "free": "No lessons"
+    },
+    "homework": {
+      "new": "+ New homework",
+      "create": "Save draft and continue",
+      "empty": "No homework in this class yet.",
+      "draft": "Draft",
+      "published": "Published",
+      "title": "Title",
+      "instructions": "Instructions",
+      "due": "Due date (optional)",
+      "maxScore": "Maximum score",
+      "allowLate": "Accept late work",
+      "allowFiles": "Students can add files",
+      "details": "Homework",
+      "questions": "Quiz questions (optional)",
+      "noQuestions": "No quiz questions.",
+      "addQuestion": "+ Add question",
+      "type": "Question type",
+      "prompt": "Question",
+      "answerLines": "Options or accepted answers, one per line",
+      "answerHint": "Multiple choice: start the right option with *. Short answer: every line counts as right. Long answer: leave empty.",
+      "pointsLabel": "Points",
+      "publish": "Publish",
+      "publishNote": "Publishing sends an email to every student in the class.",
+      "deleteConfirm": "Delete this homework? Everything students handed in for it is deleted too.",
+      "gridTitle": "Who has done what"
+    },
+    "grading": {
+      "title": "Grading queue",
+      "empty": "Nothing to grade.",
+      "homework": "Homework",
+      "submitted": "Submitted",
+      "grade": "Grade",
+      "attempt": "Attempt {count}",
+      "quiz": "Quiz",
+      "autoScore": "Quiz points: {score} of {total}",
+      "correct": "Right answer: {answer}",
+      "noAnswer": "No answer",
+      "text": "Written answer",
+      "nothing": "Nothing here.",
+      "score": "Score (out of {max})",
+      "feedback": "Feedback",
+      "return": "Return to student",
+      "resubmit": "Ask for resubmission",
+      "waiting": "Not submitted yet."
+    },
+    "tests": {
+      "title": "Level tests",
+      "review": "To review",
+      "questionsLink": "Test questions",
+      "empty": "No tests here.",
+      "auto": "Automatic level",
+      "final": "Final level",
+      "score": "{correct} of {total} right",
+      "writing": "Writing",
+      "noWriting": "No writing task.",
+      "comment": "Comment for the visitor",
+      "send": "Send result",
+      "sent": "Result sent",
+      "reviewed": "Reviewed, email not sent",
+      "submitted": "Waiting for review",
+      "automatic": "Automatic result"
+    },
+    "questions": {
+      "title": "Test questions",
+      "lead": "{active} active questions. The test needs at least 30, spread over the levels.",
+      "new": "+ New question",
+      "prompt": "Question (for reading: the text, an empty line, then the question)",
+      "options": "Options, one per line. Start the right one with *",
+      "skill": "Skill",
+      "active": "Used in the test",
+      "inactive": "Off",
+      "stats": "{percent} right ({count} answers)",
+      "noStats": "Not answered yet",
+      "filter": "Filter",
+      "empty": "No questions.",
+      "changeNote": "Changing the right answer does not change old results."
+    },
+    "packagesPage": {
+      "title": "Packages",
+      "new": "+ New package",
+      "empty": "No packages yet.",
+      "published": "On the site",
+      "hidden": "Hidden",
+      "slug": "Address, for example progress",
+      "titleFa": "Title in Persian",
+      "titleEn": "Title in English",
+      "descriptionFa": "Description in Persian",
+      "descriptionEn": "Description in English",
+      "featuresFa": "Features in Persian, one per line",
+      "featuresEn": "Features in English, one per line",
+      "lessons": "Number of lessons",
+      "minutes": "Minutes per lesson",
+      "days": "Valid for how many days",
+      "price": "Price (0 = on request)",
+      "currency": "Currency",
+      "order": "Order on the page",
+      "popular": "Mark as most popular",
+      "publish": "Show on the site",
+      "note": "Changing a package does not change what students already have."
+    }
   },
   "dashboard": {
     "metaTitle": "My dashboard",
@@ -265,6 +497,66 @@
     "format": {
       "group": "Group",
       "one_to_one": "Private"
+    },
+    "nav": {
+      "home": "Dashboard",
+      "homework": "Homework",
+      "lessons": "My lessons",
+      "package": "My package",
+      "progress": "My progress",
+      "settings": "Settings"
+    },
+    "nextLesson": "Next lesson",
+    "noNextLesson": "No lesson planned yet.",
+    "homeworkDue": "Homework to do",
+    "noHomeworkDue": "Nothing to do. Well done!",
+    "lessonsLeft": "Lessons left",
+    "leftOf": "{left} of {total} lessons left",
+    "validUntil": "Valid until {date}",
+    "noPackage": "You have no active package. Talk to your teacher.",
+    "homework": {
+      "title": "Homework",
+      "tabs": {
+        "todo": "To do",
+        "submitted": "Submitted",
+        "graded": "Graded"
+      },
+      "empty": "Nothing here.",
+      "due": "Due {date}",
+      "noDue": "No deadline",
+      "overdue": "Was due {date}",
+      "lateOk": "Late work accepted",
+      "closed": "Closed, talk to your teacher.",
+      "score": "Score: {score} of {max}",
+      "feedback": "Your teacher's feedback",
+      "materials": "Files from your teacher",
+      "yourWriting": "Your writing",
+      "yourFiles": "Your files",
+      "question": "Question {number} of {total}",
+      "yourAnswer": "Your answer",
+      "autosave": "Your work is saved automatically.",
+      "saving": "Saving…",
+      "savedNow": "All changes saved.",
+      "submit": "Submit homework",
+      "submitConfirm": "Submit this homework? You can't change it afterwards.",
+      "waiting": "Submitted {date}. Your teacher will look at it soon.",
+      "right": "Right",
+      "wrong": "Not right"
+    },
+    "lessons": {
+      "title": "My lessons",
+      "upcoming": "Coming up",
+      "past": "Past lessons",
+      "empty": "No lessons."
+    },
+    "package": {
+      "title": "My package",
+      "empty": "No packages yet.",
+      "history": "Lessons that used your package",
+      "noHistory": "No lessons used yet."
+    },
+    "progress": {
+      "title": "My progress"
     }
   },
   "emails": {
@@ -304,6 +596,184 @@
       },
       "noteLabel": "Good to know",
       "note": "The link works once and expires after a short time. If you did not ask for it, you can ignore this email."
+    },
+    "notices": {
+      "homeworkAssigned": {
+        "subject": "New homework: {title}",
+        "intro": "Hi {name}, there is new homework in {class}: {title}. {due}",
+        "button": "Open homework",
+        "note": "Note"
+      },
+      "homeworkGraded": {
+        "subject": "Your homework is graded: {title}",
+        "intro": "Hi {name}, your teacher has graded \"{title}\". Your score: {score} of {max}.",
+        "button": "See the result",
+        "note": "Feedback"
+      },
+      "homeworkResubmit": {
+        "subject": "Please try again: {title}",
+        "intro": "Hi {name}, your teacher would like you to improve \"{title}\" and submit it again.",
+        "button": "Open homework",
+        "note": "Feedback"
+      },
+      "homeworkDueSoon": {
+        "subject": "Due soon: {title}",
+        "intro": "Hi {name}, \"{title}\" is due on {due} and you have not submitted it yet.",
+        "button": "Open homework",
+        "note": "Note"
+      },
+      "lessonCancelled": {
+        "subject": "Lesson cancelled: {class}",
+        "intro": "Hi {name}, the {class} lesson on {date} is cancelled. It does not use a lesson from your package.",
+        "button": "My lessons",
+        "note": "Note"
+      },
+      "packageLow": {
+        "subject": "{left} lessons left",
+        "intro": "Hi {name}, you have {left} lessons left in your package. Talk to your teacher to renew it.",
+        "button": "My package",
+        "note": "Note"
+      },
+      "packageExpiring": {
+        "subject": "Your package ends on {date}",
+        "intro": "Hi {name}, your package is valid until {date} and you still have {left} lessons left.",
+        "button": "My package",
+        "note": "Note"
+      },
+      "teacherPackageEnding": {
+        "subject": "{name}'s package is ending",
+        "intro": "{name} has {left} lessons left. The package is valid until {date}.",
+        "button": "Open student",
+        "note": "Note"
+      },
+      "testReviewed": {
+        "subject": "Your English level: {level}",
+        "intro": "Hi {name}, your teacher has read your writing. Your level is {level}.",
+        "button": "See the packages",
+        "note": "Your teacher's comment"
+      },
+      "teacherDigest": {
+        "subject": "Today: {lessons} lessons, {grade} to grade",
+        "intro": "Good morning. Lessons today: {lessons}. Homework to grade: {grade}. Level tests to review: {tests}. New leads: {leads}.",
+        "button": "Open the panel",
+        "note": "Today's lessons"
+      }
     }
+  },
+  "ui": {
+    "saved": "Saved.",
+    "save": "Save",
+    "add": "Add",
+    "delete": "Delete",
+    "remove": "Remove",
+    "edit": "Edit",
+    "open": "Open",
+    "none": "None",
+    "all": "All",
+    "yes": "Yes",
+    "back": "Back",
+    "loading": "Loading…",
+    "linkNote": "The account is ready, but the email could not be sent. Copy this link and send it yourself. It works once and expires after a short time.",
+    "errorTitle": "Something went wrong",
+    "errorText": "This page could not be loaded. Please try again.",
+    "retry": "Try again",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "level": "Level",
+    "language": "Language",
+    "timezone": "Timezone",
+    "date": "Date",
+    "status": "Status",
+    "student": "Student",
+    "class": "Class",
+    "format": "Format",
+    "formats": {
+      "group": "Group",
+      "one_to_one": "Private"
+    },
+    "languages": {
+      "fa": "Persian",
+      "en": "English"
+    },
+    "minutes": "{count} minutes",
+    "attendance": {
+      "present": "Present",
+      "absent": "Absent",
+      "excused": "Excused"
+    },
+    "lessonStatus": {
+      "scheduled": "Scheduled",
+      "done": "Done",
+      "cancelled": "Cancelled"
+    },
+    "packageStatus": {
+      "active": "Active",
+      "exhausted": "Used up",
+      "expired": "Expired",
+      "cancelled": "Cancelled"
+    },
+    "homeworkStatus": {
+      "assigned": "Not started",
+      "in_progress": "In progress",
+      "submitted": "Submitted",
+      "resubmit_requested": "Resubmit requested",
+      "graded": "Graded"
+    },
+    "late": "Late",
+    "questionTypes": {
+      "mcq": "Multiple choice",
+      "short_text": "Short answer",
+      "long_text": "Long answer"
+    },
+    "points": "{count} points",
+    "files": "Files",
+    "chooseFiles": "Choose files",
+    "uploading": "Uploading…",
+    "fileHint": "PDF, DOCX, JPG, PNG, MP3 · up to 10 MB each, 5 files"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "required": "Please fill in the required fields.",
+    "email": "Please enter a valid email address.",
+    "number": "Please check the numbers.",
+    "date": "Please check the date and time.",
+    "url": "The link must start with https://",
+    "not_found": "This no longer exists, or you don't have access to it.",
+    "is_teacher": "That email belongs to the teacher account.",
+    "locked": "This work can't be changed right now.",
+    "closed": "Closed. Talk to your teacher.",
+    "empty": "Answer something or add a file before you submit.",
+    "too_long": "That text is too long.",
+    "score": "The score must be between 0 and the maximum.",
+    "cancelled": "This lesson was cancelled.",
+    "no_files": "This homework doesn't take files.",
+    "too_many_files": "You can add 5 files at most.",
+    "file_type": "Only PDF, DOCX, JPG, PNG and MP3 files are accepted.",
+    "file_size": "Each file can be 10 MB at most.",
+    "options": "Give at least two options and start exactly one, the right answer, with *.",
+    "answers": "Write at least one accepted answer.",
+    "started": "Students have already started, so the questions are fixed now.",
+    "no_members": "Add students to the class first.",
+    "features": "Write the same number of lines in both languages.",
+    "slug": "The address may only have a-z, 0-9 and dashes, and must be unique.",
+    "weekdays": "Choose at least one day.",
+    "unpaid": "Saved. At least one student has no active package, so no lesson was used for them."
+  },
+  "settings": {
+    "title": "Settings",
+    "lead": "Your language decides the site and your emails. Times are shown in your timezone.",
+    "password": "Password",
+    "changePassword": "Choose a new password"
+  },
+  "progress": {
+    "scores": "Homework scores",
+    "noScores": "The chart appears after the first graded homework.",
+    "average": "Average score",
+    "attendance": "Attendance",
+    "levels": "Level over time",
+    "noLevels": "No level set yet.",
+    "homework": "Homework",
+    "score": "Score"
   }
 }
