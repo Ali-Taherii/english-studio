@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/load";
 import { setPassword } from "../login/actions";
@@ -10,10 +10,17 @@ type Props = { locale: Locale; t: Dictionary["auth"]["setPassword"]; working: st
 
 export function SetPasswordForm({ locale, t, working }: Props) {
   const [state, formAction, isPending] = useActionState(setPassword, initialPasswordState);
+  const timezone = useRef<HTMLInputElement>(null);
+
+  // Lesson times are shown in this timezone from the start; Settings can change it.
+  useEffect(() => {
+    if (timezone.current) timezone.current.value = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  });
 
   return (
     <form action={formAction} noValidate className="flex flex-col gap-5 rounded-md border border-border bg-surface-0 p-6 md:p-8">
       <input type="hidden" name="locale" value={locale} />
+      <input type="hidden" name="timezone" ref={timezone} />
       <label className="flex flex-col gap-1.5 text-sm font-semibold">
         {t.password}
         <input

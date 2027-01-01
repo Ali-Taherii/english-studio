@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { site } from "@/config/site";
 import type { Locale } from "@/i18n/config";
@@ -28,7 +29,10 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Dictionary["nav"]
         </nav>
 
         <div className="flex items-center gap-4">
-          <LanguageSwitch locale={locale} label={t.switchTo} />
+          {/* Needs the address, which is only known per request on pages like /panel/leads/<id>. */}
+          <Suspense fallback={null}>
+            <LanguageSwitch locale={locale} label={t.switchTo} />
+          </Suspense>
           <Link
             href={`/${locale}/login`}
             className="rounded-md border border-brand px-4 py-2 text-[15px] font-semibold text-brand"

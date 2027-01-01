@@ -47,7 +47,7 @@ export async function sendEmail(email: Email): Promise<boolean> {
   }
 
   try {
-    const response = await fetch("https://api.resend.com/emails", {
+    const send = () => fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -59,6 +59,12 @@ export async function sendEmail(email: Email): Promise<boolean> {
       }),
       cache: "no-store",
     });
+    let response = await send();
+    // Resend allows a few emails a second; a class of ten can go over it.
+    for (let tries = 0; response.status === 429 && tries < 4; tries++) {
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      response = await send();
+    }
     if (!response.ok) throw new Error(`Resend failed: ${response.status} ${await response.text()}`);
     const { id } = (await response.json()) as { id?: string };
 

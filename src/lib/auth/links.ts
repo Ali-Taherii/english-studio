@@ -26,8 +26,9 @@ type Options = {
   profileId?: string;
 };
 
-// Returns false if the link could not be created or the email could not be sent.
-export async function sendAuthLink({ kind, email, locale, fullName, profileId }: Options): Promise<boolean> {
+// Returns null if the link could not be created. If the email could not be sent, `sent` is false
+// and the teacher can pass `url` on another way (S8).
+export async function sendAuthLink({ kind, email, locale, fullName, profileId }: Options): Promise<{ sent: boolean; url: string } | null> {
   const admin = adminClient();
   const { data, error } =
     kind === "invite"
@@ -41,7 +42,7 @@ export async function sendAuthLink({ kind, email, locale, fullName, profileId }:
   const tokenHash = data?.properties?.hashed_token;
   if (error || !tokenHash) {
     console.error(error ?? new Error(`No token returned for ${kind} link`));
-    return false;
+    return null;
   }
 
   const url = new URL(`${site.url}/${locale}/auth/confirm`);
@@ -52,11 +53,11 @@ export async function sendAuthLink({ kind, email, locale, fullName, profileId }:
   // Without an email provider (local development) the link would be lost, so print it.
   if (process.env.NODE_ENV === "development" && !process.env.RESEND_API_KEY) {
     console.info(`[dev] ${kind} link for ${email}: ${url}`);
-    return true;
+    return { sent: false, url: url.toString() };
   }
 
   const t = (await loadDictionary(locale)).emails.authLink;
-  return sendEmail({
+  const sent = await sendEmail({
     to: email,
     subject: t[kind].subject,
     intro: t[kind].intro,
@@ -66,4 +67,5 @@ export async function sendAuthLink({ kind, email, locale, fullName, profileId }:
     template: `auth_${kind}`,
     profileId: profileId ?? data.user?.id,
   });
+  return { sent, url: url.toString() };
 }

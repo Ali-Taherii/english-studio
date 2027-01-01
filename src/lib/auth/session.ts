@@ -1,5 +1,7 @@
 import { redirect } from "next/navigation";
+import { cache } from "react";
 import { hasLocale, type Locale } from "@/i18n/config";
+import { defaultTimezone, isTimezone } from "@/lib/time";
 import { adminClient, userClient } from "./supabase";
 
 // Who is logged in, and what they are allowed to open. Every protected page and every
@@ -13,6 +15,7 @@ export type SessionUser = {
   fullName: string;
   email: string;
   locale: Locale;
+  timezone: string;
 };
 
 type ProfileRow = {
@@ -21,6 +24,7 @@ type ProfileRow = {
   full_name: string;
   email: string;
   locale: string;
+  timezone: string;
   is_active: boolean;
 };
 
@@ -30,7 +34,7 @@ type ProfileRow = {
 export async function loadSessionUser(userId: string): Promise<SessionUser | null> {
   const { data: profile } = await adminClient()
     .from("profiles")
-    .select("id, role, full_name, email, locale, is_active")
+    .select("id, role, full_name, email, locale, timezone, is_active")
     .eq("id", userId)
     .maybeSingle<ProfileRow>();
   if (!profile || !profile.is_active) return null;
@@ -41,17 +45,19 @@ export async function loadSessionUser(userId: string): Promise<SessionUser | nul
     fullName: profile.full_name,
     email: profile.email,
     locale: hasLocale(profile.locale) ? profile.locale : "fa",
+    timezone: isTimezone(profile.timezone) ? profile.timezone : defaultTimezone,
   };
 }
 
-// The verified user behind this request, or null.
-export async function getSessionUser(): Promise<SessionUser | null> {
+// The verified user behind this request, or null. Asked once per request, however many parts
+// of a page need it.
+export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
   const supabase = await userClient();
   const { data, error } = await supabase.auth.getClaims();
   const userId = data?.claims?.sub;
   if (error || !userId) return null;
   return loadSessionUser(userId);
-}
+});
 
 export const homePath = (user: Pick<SessionUser, "role">, locale: Locale) =>
   `/${locale}/${user.role === "teacher" ? "panel" : "dashboard"}`;

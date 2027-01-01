@@ -11,6 +11,7 @@ Next.js 16 (App Router, `src/`), TypeScript strict, Tailwind v4, Supabase (Postg
 - `npm run dev` / `npm run build` / `npm run lint` / `npm run typecheck`
 - `npm run check:i18n`: fa.json and en.json must have the same keys
 - `npm run db:start`, `npm run db:reset` (migrations + seed), `npm run db:types` (needs Docker running)
+- `npx supabase test db`: access-rule tests. They count rows, so run `npm run db:reset` first.
 
 ## Layout
 - `src/app/[lang]/`: every route lives under the locale (`fa` default, RTL; `en` LTR). `src/proxy.ts` redirects `/` and saves the choice in a cookie.
@@ -28,5 +29,6 @@ Next.js 16 (App Router, `src/`), TypeScript strict, Tailwind v4, Supabase (Postg
 - Logical CSS only (`ms-`/`me-`/`ps-`/`pe-`, `start`/`end`), never left/right. English inside Persian goes in `<bdi>`; user-typed fields get `dir="auto"`.
 - Colours and radii only from the theme tokens in `globals.css`.
 - Owner-reviewed areas (see `.github/CODEOWNERS`): migrations and RLS, auth, grading, payments. Propose changes there, don't land them unreviewed.
+- Students never read base tables: they read the `my_*` views and write through the homework functions. A new student-visible column goes into the view, with a test in `supabase/tests/`.
 - Visitors never write to tables directly: contact form and level test go through server actions with the service role.
 - Payments are Phase 6; packages are granted manually until then.

@@ -7,6 +7,7 @@ import { sendAuthLink } from "@/lib/auth/links";
 import { getSessionUser, homePath, loadSessionUser, type SessionUser } from "@/lib/auth/session";
 import { adminClient, userClient } from "@/lib/auth/supabase";
 import { isRateLimited } from "@/lib/rate-limit";
+import { defaultTimezone, isTimezone } from "@/lib/time";
 import type { LoginState, PasswordState } from "./state";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -111,6 +112,12 @@ export async function setPassword(_previous: PasswordState, formData: FormData):
   } catch (error) {
     console.error(error);
     return { error: "generic" };
+  }
+
+  const timezone = text(formData, "timezone", 60);
+  if (isTimezone(timezone)) {
+    // Only as long as nobody has chosen one.
+    await adminClient().from("profiles").update({ timezone }).eq("id", user.id).eq("timezone", defaultTimezone);
   }
 
   redirect(homePath(user, locale));
