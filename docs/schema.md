@@ -56,3 +56,12 @@ erDiagram
    - Level-test questions are always English (it's an English test); only the instructions around them are translated, and those live in code.
    - `locale` on `profiles`, `leads`, `test_attempts` and `email_log` decides the language of the UI and of emails. It defaults to `fa`.
    - UI strings live in `messages/en.json` and `messages/fa.json`, not in the database.
+
+## Access rules (migration 20270101000000)
+
+- **Visitors** have no table access. The contact form and level test go through server actions with the service role.
+- **The teacher** has full access through the `teacher_all` policy on every table.
+- **Students** read only the `my_*` views, which leave out private notes, correct answers and grades that are not published yet. They write only through `save_homework`, `add_submission_file`, `remove_submission_file` and `submit_homework`.
+- **Files** live in the private `homework` bucket. The server checks access and hands out short-lived links.
+
+`supabase/tests/access.test.sql` checks these rules in CI.
