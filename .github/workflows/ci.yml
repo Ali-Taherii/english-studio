@@ -35,3 +35,5 @@ jobs:
       - run: supabase start
       - run: supabase db reset
       - run: supabase db lint --level error
+      # Access rules: who can see and do what (supabase/tests).
+      - run: supabase test db

@@ -1,94 +1,100 @@
-import type { Metadata } from "next";
-import { Suspense } from "react";
-import { LogoutButton } from "@/components/LogoutButton";
-import type { Locale } from "@/i18n/config";
-import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
+import Link from "next/link";
+import { HomeworkCard } from "@/components/HomeworkCard";
+import { page } from "@/components/page";
+import { Empty, Level, PageHead, Section, Stat } from "@/components/ui";
+import { buttonStyle, grid, textLink } from "@/components/styles";
+import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { fill } from "@/i18n/fill";
 import { requireUser } from "@/lib/auth/session";
 import { userClient } from "@/lib/auth/supabase";
+import { formatNumber } from "@/lib/format";
+import { isClosed, isToDo, myClasses, myHomework, myLessons, myPackages } from "@/lib/student";
+import { formatDateTime } from "@/lib/time";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getDictionary();
-  return { title: t.dashboard.metaTitle, robots: { index: false } };
-}
+const isLink = (url: string | null): url is string => Boolean(url && /^https?:\/\//i.test(url));
 
-type ClassRow = {
-  id: string;
-  name: string;
-  format: "one_to_one" | "group";
-  level: string | null;
-  meeting_url: string | null;
-  is_archived: boolean;
-};
-
-// Student's home (S9). Classes for now; next lesson, homework due and remaining lessons
-// join it as phases 4 and 5 land.
-export default async function Dashboard() {
+// Student's home (S9): next lesson, homework due, remaining lessons, classes.
+export default page(async function Dashboard() {
   const locale = await getLocale();
   const t = await getDictionary();
-
-  return (
-    <section className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-6 py-10">
-      <div className="flex justify-end">
-        <LogoutButton locale={locale} label={t.auth.logout} />
-      </div>
-      <Suspense fallback={<p className="text-ink-muted">{t.dashboard.loading}</p>}>
-        <MyClasses locale={locale} t={t.dashboard} />
-      </Suspense>
-    </section>
-  );
-}
-
-async function MyClasses({ locale, t }: { locale: Locale; t: Dictionary["dashboard"] }) {
   const user = await requireUser(locale, "student");
+  const d = t.dashboard;
 
-  // Read as the student: the database only returns classes they are a current member of.
-  const supabase = await userClient();
-  const { data } = await supabase
-    .from("class_members")
-    .select("classes(id, name, format, level, meeting_url, is_archived)")
-    .eq("student_id", user.id)
-    .is("left_at", null);
-  const rows = (data ?? []) as unknown as { classes: ClassRow | null }[];
-  const classes = rows.flatMap((row) => (row.classes && !row.classes.is_archived ? [row.classes] : []));
+  const db = await userClient();
+  const [classes, lessons, homework, packages] = await Promise.all([myClasses(db), myLessons(db), myHomework(db), myPackages(db)]);
+
+  // A lesson that is going on right now is still the next one.
+  const now = new Date().getTime();
+  const next = lessons.find(
+    (lesson) => lesson.status === "scheduled" && new Date(lesson.starts_at).getTime() + lesson.duration_min * 60_000 > now,
+  );
+  const link = classes.find((item) => item.id === next?.class_id)?.meeting_url ?? null;
+  const todo = homework.filter((item) => isToDo(item) && !isClosed(item));
+  const active = packages.filter((item) => item.status === "active");
+  const left = active.reduce((sum, item) => sum + item.lessons_total - item.lessons_used, 0);
 
   return (
     <>
-      <h1 className="font-display text-3xl font-semibold rtl:font-bold">
-        <bdi>{fill(t.title, { name: user.fullName })}</bdi>
-      </h1>
-      <h2 className="text-lg font-semibold">{t.classesTitle}</h2>
-      {classes.length === 0 ? (
-        <p className="rounded-md border border-border bg-surface-0 p-5 text-ink-muted">{t.noClasses}</p>
-      ) : (
-        <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-4">
-          {classes.map((item) => (
-            <li key={item.id} className="flex flex-col gap-3 rounded-md border border-border bg-surface-0 p-5">
-              <h3 dir="auto" className="text-lg font-semibold">
-                {item.name}
-              </h3>
-              <p className="flex flex-wrap items-center gap-2 text-sm text-ink-muted">
-                {t.format[item.format]}
-                {item.level && (
-                  <bdi className="rounded-full bg-surface-200 px-3 py-0.5 font-sans text-[13px] font-semibold text-ink">
-                    {item.level}
-                  </bdi>
-                )}
-              </p>
-              {item.meeting_url && /^https?:\/\//i.test(item.meeting_url) && (
-                <a
-                  href={item.meeting_url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-auto self-start rounded-md bg-brand px-5 py-2.5 text-sm font-bold text-surface-0"
-                >
-                  {t.joinLesson}
+      <PageHead title={fill(d.title, { name: user.fullName })} />
+
+      <div className={grid}>
+        <section className="flex flex-col items-start gap-2 rounded-md border border-border bg-surface-0 p-5">
+          <h2 className="text-sm text-ink-muted">{d.nextLesson}</h2>
+          {next ? (
+            <>
+              <strong className="text-xl">{formatDateTime(locale, next.starts_at, user.timezone)}</strong>
+              <bdi>{next.class_name}</bdi>
+              {isLink(link) && (
+                <a href={link} target="_blank" rel="noreferrer" className={buttonStyle.primary}>
+                  {d.joinLesson}
                 </a>
+              )}
+            </>
+          ) : (
+            <p>{d.noNextLesson}</p>
+          )}
+        </section>
+        <Stat label={d.lessonsLeft} value={formatNumber(locale, left)} href={`/${locale}/dashboard/package`} tone={left <= 2 ? "danger" : undefined} />
+      </div>
+
+      <Section
+        title={d.homeworkDue}
+        aside={
+          <Link href={`/${locale}/dashboard/homework`} className={textLink}>
+            {t.ui.all}
+          </Link>
+        }
+      >
+        {todo.length === 0 && <Empty>{d.noHomeworkDue}</Empty>}
+        <div className="flex flex-col gap-3">
+          {todo.slice(0, 4).map((item) => (
+            <HomeworkCard key={item.id} item={item} locale={locale} timezone={user.timezone} t={t} />
+          ))}
+        </div>
+      </Section>
+
+      <Section title={d.classesTitle}>
+        {classes.length === 0 && <Empty>{d.noClasses}</Empty>}
+        <ul className="flex flex-col divide-y divide-border">
+          {classes.map((item) => (
+            <li key={item.id} className="flex flex-wrap items-center gap-3 py-3">
+              <strong dir="auto">{item.name}</strong>
+              <span className="text-sm text-ink-muted">{d.format[item.format]}</span>
+              <Level level={item.level} />
+              {isLink(item.meeting_url) && (
+                <a href={item.meeting_url} target="_blank" rel="noreferrer" className={`${textLink} ms-auto text-sm`}>
+                  {d.joinLesson}
+                </a>
+              )}
+              {item.description && (
+                <p dir="auto" className="w-full whitespace-pre-wrap text-sm text-ink-muted">
+                  {item.description}
+                </p>
               )}
             </li>
           ))}
         </ul>
-      )}
+      </Section>
     </>
   );
-}
+});

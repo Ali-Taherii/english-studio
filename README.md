@@ -29,6 +29,14 @@ npm run dev                  # http://localhost:3000 → redirects to /fa
 
 Migrations run through `.github/workflows/migrate.yml`: staging on PRs, production after merge, with approval.
 
+## Daily job
+
+`vercel.json` calls `/api/cron/daily` every morning (04:30 UTC, 8:00 in Tehran). It expires old packages, reminds students of homework due soon, warns about packages that are running out and sends the teacher a digest. It needs `CRON_SECRET`. To run it by hand:
+
+```
+curl -H "Authorization: Bearer $CRON_SECRET" https://<site>/api/cron/daily
+```
+
 ## Accounts
 
 People don't sign up. The teacher invites students from the panel, and the invite email lets them choose a password.
